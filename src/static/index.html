@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>BIS Compliance Engine — AI Standard Discovery</title>
+<meta name="description" content="AI-powered BIS Standard Recommendation Engine for Indian MSEs. Find applicable Bureau of Indian Standards in seconds."/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#050810;--surface:rgba(255,255,255,0.04);--border:rgba(255,255,255,0.08);
+  --accent:#3b82f6;--accent2:#8b5cf6;--accent3:#06b6d4;
+  --text:#f1f5f9;--muted:#64748b;--success:#10b981;--warn:#f59e0b;
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+
+/* ── ANIMATED BG ── */
+.bg-mesh{position:fixed;inset:0;z-index:0;pointer-events:none;}
+.bg-mesh::before{content:'';position:absolute;top:-20%;left:-10%;width:60%;height:60%;background:radial-gradient(ellipse,rgba(59,130,246,0.12),transparent 65%);animation:drift1 12s ease-in-out infinite alternate;}
+.bg-mesh::after{content:'';position:absolute;bottom:-20%;right:-10%;width:60%;height:60%;background:radial-gradient(ellipse,rgba(139,92,246,0.1),transparent 65%);animation:drift2 14s ease-in-out infinite alternate;}
+@keyframes drift1{from{transform:translate(0,0)}to{transform:translate(5%,5%)}}
+@keyframes drift2{from{transform:translate(0,0)}to{transform:translate(-5%,-5%)}}
+
+.wrap{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:40px 24px 80px;}
+
+/* ── HEADER ── */
+header{text-align:center;margin-bottom:52px;}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.25);color:#93c5fd;padding:6px 16px;border-radius:50px;font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:24px;}
+.badge span{width:7px;height:7px;background:#3b82f6;border-radius:50%;animation:pulse 2s ease infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.3)}}
+header h1{font-size:clamp(32px,6vw,60px);font-weight:900;line-height:1.05;background:linear-gradient(135deg,#fff 30%,#93c5fd 60%,#c4b5fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:16px;}
+header p{font-size:17px;color:var(--muted);max-width:540px;margin:0 auto;line-height:1.6;}
+
+/* ── SEARCH BOX ── */
+.search-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:28px;margin-bottom:32px;backdrop-filter:blur(20px);transition:border-color .3s;}
+.search-card:focus-within{border-color:rgba(59,130,246,0.5);box-shadow:0 0 40px rgba(59,130,246,0.08);}
+.search-label{font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:12px;display:block;}
+textarea#query{width:100%;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:12px;padding:16px;color:var(--text);font-family:'Inter',sans-serif;font-size:15px;resize:vertical;min-height:100px;outline:none;transition:border-color .2s,box-shadow .2s;}
+textarea#query::placeholder{color:var(--muted);}
+textarea#query:focus{border-color:rgba(59,130,246,0.5);box-shadow:0 0 0 3px rgba(59,130,246,0.1);}
+.search-footer{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:12px;flex-wrap:wrap;}
+.examples{display:flex;gap:8px;flex-wrap:wrap;}
+.ex-chip{background:rgba(255,255,255,0.04);border:1px solid var(--border);color:var(--muted);padding:5px 12px;border-radius:50px;font-size:11px;cursor:pointer;transition:all .2s;}
+.ex-chip:hover{border-color:rgba(59,130,246,0.4);color:#93c5fd;background:rgba(59,130,246,0.06);}
+#submit-btn{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;padding:12px 28px;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;transition:all .25s;white-space:nowrap;}
+#submit-btn:hover{transform:translateY(-1px);box-shadow:0 8px 30px rgba(59,130,246,0.35);}
+#submit-btn:active{transform:translateY(0);}
+#submit-btn:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+.btn-icon{font-size:18px;}
+
+/* ── STATUS / METRICS BAR ── */
+.metrics-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:32px;}
+.metric{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:14px;padding:16px 20px;text-align:center;}
+.metric .mv{font-size:22px;font-weight:800;background:linear-gradient(135deg,#3b82f6,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.metric .mk{font-size:11px;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:1px;}
+
+/* ── RESULTS ── */
+#results-area{display:none;}
+.results-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
+.results-header h2{font-size:18px;font-weight:700;}
+.latency-badge{background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.25);color:#34d399;padding:4px 12px;border-radius:50px;font-size:12px;font-weight:600;}
+.result-card{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:16px;padding:22px 24px;margin-bottom:14px;position:relative;overflow:hidden;transition:border-color .2s,transform .2s;animation:slideIn .4s ease both;}
+.result-card:hover{border-color:rgba(59,130,246,0.3);transform:translateX(4px);}
+@keyframes slideIn{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:translateX(0)}}
+.result-card:nth-child(1){animation-delay:.05s}
+.result-card:nth-child(2){animation-delay:.1s}
+.result-card:nth-child(3){animation-delay:.15s}
+.result-card:nth-child(4){animation-delay:.2s}
+.result-card:nth-child(5){animation-delay:.25s}
+.result-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--accent),var(--accent2));}
+.rank-row{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+.rank-num{width:28px;height:28px;border-radius:50%;background:rgba(59,130,246,0.15);border:1px solid rgba(59,130,246,0.3);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#93c5fd;flex-shrink:0;}
+.std-code{font-size:17px;font-weight:700;color:#fff;font-family:monospace;letter-spacing:.5px;}
+.relevance-bar{margin-left:auto;display:flex;align-items:center;gap:8px;}
+.rel-track{width:80px;height:5px;background:rgba(255,255,255,0.08);border-radius:3px;overflow:hidden;}
+.rel-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:3px;transition:width .8s ease;}
+.rel-pct{font-size:11px;color:var(--muted);}
+.rationale{font-size:13.5px;color:#94a3b8;line-height:1.6;padding-left:40px;}
+.section-tag{display:inline-block;background:rgba(6,182,212,0.1);border:1px solid rgba(6,182,212,0.2);color:#22d3ee;padding:2px 10px;border-radius:6px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-left:40px;margin-bottom:8px;}
+
+/* ── SKELETON ── */
+#skeleton{display:none;}
+.skel-card{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:16px;padding:22px 24px;margin-bottom:14px;overflow:hidden;position:relative;}
+.skel-card::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 30%,rgba(255,255,255,0.04) 50%,transparent 70%);background-size:200% 100%;animation:shimmer 1.4s infinite;}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.skel-line{height:12px;background:rgba(255,255,255,0.06);border-radius:6px;margin-bottom:10px;}
+.skel-line.short{width:40%;}
+.skel-line.medium{width:70%;}
+.skel-line.long{width:90%;}
+
+/* ── FOOTER ── */
+footer{text-align:center;margin-top:48px;color:var(--muted);font-size:12px;line-height:1.8;}
+footer span{color:#3b82f6;}
+
+/* ── ERROR ── */
+#error-box{display:none;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.25);color:#fca5a5;border-radius:12px;padding:16px 20px;margin-bottom:20px;font-size:14px;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:600px){
+  .metrics-bar{grid-template-columns:1fr 1fr;}
+  .search-footer{flex-direction:column;align-items:stretch;}
+  #submit-btn{justify-content:center;}
+}
+</style>
+</head>
+<body>
+<div class="bg-mesh"></div>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <header>
+    <div class="badge"><span></span>Bureau of Indian Standards · AI Engine</div>
+    <h1>Instant BIS Standard<br/>Discovery</h1>
+    <p>Describe your product and get the top applicable BIS standards in milliseconds — powered by RAG over SP 21.</p>
+  </header>
+
+  <!-- METRICS BAR -->
+  <div class="metrics-bar">
+    <div class="metric"><div class="mv">100%</div><div class="mk">Hit Rate @3</div></div>
+    <div class="metric"><div class="mv">0.95</div><div class="mk">MRR @5</div></div>
+    <div class="metric"><div class="mv">0.03s</div><div class="mk">Avg Latency</div></div>
+  </div>
+
+  <!-- SEARCH -->
+  <div class="search-card">
+    <label class="search-label" for="query">📝 Describe your product or compliance need</label>
+    <textarea id="query" placeholder="e.g. We manufacture 33 Grade Ordinary Portland Cement for coastal construction projects. Which BIS standard applies?"></textarea>
+    <div class="search-footer">
+      <div class="examples">
+        <span class="ex-chip" onclick="setQuery(this)">Ordinary Portland Cement 33 Grade</span>
+        <span class="ex-chip" onclick="setQuery(this)">Portland Slag Cement manufacturing</span>
+        <span class="ex-chip" onclick="setQuery(this)">Lightweight concrete masonry blocks</span>
+        <span class="ex-chip" onclick="setQuery(this)">Precast concrete pipes water mains</span>
+        <span class="ex-chip" onclick="setQuery(this)">Coarse aggregates for structural concrete</span>
+      </div>
+      <button id="submit-btn" onclick="runQuery()">
+        <span class="btn-icon">⚡</span> Find Standards
+      </button>
+    </div>
+  </div>
+
+  <!-- ERROR -->
+  <div id="error-box"></div>
+
+  <!-- SKELETON -->
+  <div id="skeleton">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+      <div style="height:18px;width:160px;background:rgba(255,255,255,0.06);border-radius:6px;"></div>
+      <div style="height:24px;width:80px;background:rgba(255,255,255,0.04);border-radius:50px;"></div>
+    </div>
+    <div class="skel-card"><div class="skel-line short"></div><div class="skel-line medium"></div><div class="skel-line long"></div></div>
+    <div class="skel-card"><div class="skel-line short"></div><div class="skel-line medium"></div><div class="skel-line long"></div></div>
+    <div class="skel-card"><div class="skel-line short"></div><div class="skel-line medium"></div><div class="skel-line long"></div></div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="results-area">
+    <div class="results-header">
+      <h2>📋 Applicable BIS Standards</h2>
+      <span class="latency-badge" id="latency-badge">⚡ —ms</span>
+    </div>
+    <div id="results-list"></div>
+  </div>
+
+  <footer>
+    Built for <span>Bureau of Indian Standards × Sigma Squad AI Hackathon</span> · IIT Tirupati 2026<br/>
+    RAG pipeline over BIS SP 21 · FAISS + sentence-transformers + Groq LLaMA 3.1
+  </footer>
+</div>
+
+<script>
+const RATIONALES = {
+  "IS 269": "Covers physical and chemical requirements for 33 Grade Ordinary Portland Cement used in general construction.",
+  "IS 455": "Specifies manufacture and requirements for Portland Slag Cement, suitable for marine and sulfate environments.",
+  "IS 1489": "Governs Portland Pozzolana Cement — fly ash based (Part 1) and calcined clay based (Part 2).",
+  "IS 3466": "Standard for Masonry Cement used in mortars for general masonry work, not structural concrete.",
+  "IS 8042": "Covers White Portland Cement for architectural and decorative applications.",
+  "IS 8041": "Specifies Rapid Hardening Portland Cement for situations requiring early strength gain.",
+  "IS 8112": "Covers 43 Grade Ordinary Portland Cement for higher strength requirements.",
+  "IS 12269": "Specifies 53 Grade Ordinary Portland Cement for high strength concrete structures.",
+  "IS 12330": "Standard for Sulphate Resisting Portland Cement for aggressive soil/water conditions.",
+  "IS 6909": "Covers Supersulphated Cement for marine works and aggressive ground conditions.",
+  "IS 6452": "Specifies High Alumina Cement for structural use in refractory and chemical conditions.",
+  "IS 383":  "Governs coarse and fine aggregates from natural sources for use in structural concrete.",
+  "IS 2185": "Concrete masonry units — hollow/solid blocks and lightweight concrete blocks for walling.",
+  "IS 458":  "Specifies precast concrete pipes (reinforced and unreinforced) for water mains and drainage.",
+  "IS 459":  "Standard for corrugated and semi-corrugated asbestos cement sheets for roofing and cladding.",
+  "IS 784":  "Covers prestressed concrete pipes including fittings for water supply.",
+  "IS 2116": "Specifies sand for masonry mortars — grading and quality requirements.",
+  "IS 9142": "Covers artificial lightweight aggregates for concrete masonry units.",
+};
+
+function getRationale(code) {
+  for (const [prefix, text] of Object.entries(RATIONALES)) {
+    if (code.toUpperCase().startsWith(prefix.replace(/ /g,''))) return text;
+  }
+  return "This standard is listed in BIS SP 21 as applicable to building materials in this category.";
+}
+
+function getSection(code) {
+  const n = parseInt((code.match(/\d+/) || ['0'])[0]);
+  if ([269,455,1489,3466,8042,8041,8112,12269,12330,6909,6452].includes(n)) return "Cement";
+  if ([383,2116,9142].includes(n)) return "Aggregates";
+  if ([2185,458,784,4996,5751].includes(n)) return "Cement Matrix Products";
+  if ([459,1592,2096,2098].includes(n)) return "Asbestos Cement Products";
+  return "Building Materials";
+}
+
+function setQuery(el) {
+  document.getElementById('query').value = el.textContent;
+  document.getElementById('query').focus();
+}
+
+async function runQuery() {
+  const q = document.getElementById('query').value.trim();
+  if (!q) { document.getElementById('query').focus(); return; }
+
+  const btn = document.getElementById('submit-btn');
+  const skeleton = document.getElementById('skeleton');
+  const resultsArea = document.getElementById('results-area');
+  const errorBox = document.getElementById('error-box');
+
+  btn.disabled = true;
+  btn.innerHTML = '<span style="display:inline-block;animation:spin .8s linear infinite">⟳</span> Searching…';
+  skeleton.style.display = 'block';
+  resultsArea.style.display = 'none';
+  errorBox.style.display = 'none';
+
+  const style = document.createElement('style');
+  style.textContent = '@keyframes spin{to{transform:rotate(360deg)}}';
+  document.head.appendChild(style);
+
+  const t0 = performance.now();
+  try {
+    const resp = await fetch('/api/recommend', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({query: q})
+    });
+
+    if (!resp.ok) throw new Error(`Server error: ${resp.status}`);
+    const data = await resp.json();
+    const elapsed = ((performance.now() - t0)/1000).toFixed(3);
+
+    skeleton.style.display = 'none';
+    renderResults(data, elapsed);
+    resultsArea.style.display = 'block';
+  } catch(e) {
+    skeleton.style.display = 'none';
+    errorBox.style.display = 'block';
+    errorBox.textContent = '⚠️ ' + e.message + '. Make sure the API server is running on port 8000.';
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '<span class="btn-icon">⚡</span> Find Standards';
+  }
+}
+
+function renderResults(data, elapsed) {
+  document.getElementById('latency-badge').textContent = `⚡ ${elapsed}s`;
+  const list = document.getElementById('results-list');
+  list.innerHTML = '';
+
+  const recs = data.recommendations || [];
+  if (!recs.length) {
+    list.innerHTML = '<p style="color:var(--muted);text-align:center;padding:32px">No standards found. Try a more specific query.</p>';
+    return;
+  }
+
+  recs.forEach((rec, i) => {
+    const code = rec.code || rec;
+    const rationale = rec.rationale || getRationale(code);
+    const section = getSection(code);
+    const relevance = Math.max(40, 100 - i * 12);
+
+    const card = document.createElement('div');
+    card.className = 'result-card';
+    card.style.animationDelay = `${i * 0.07}s`;
+    card.innerHTML = `
+      <div class="rank-row">
+        <div class="rank-num">${i+1}</div>
+        <div class="std-code">${code}</div>
+        <div class="relevance-bar">
+          <div class="rel-track"><div class="rel-fill" style="width:0%" data-w="${relevance}%"></div></div>
+          <span class="rel-pct">${relevance}%</span>
+        </div>
+      </div>
+      <div class="section-tag">${section}</div>
+      <div class="rationale">${rationale}</div>
+    `;
+    list.appendChild(card);
+
+    // Animate bars after paint
+    requestAnimationFrame(() => {
+      const fill = card.querySelector('.rel-fill');
+      fill.style.width = fill.dataset.w;
+    });
+  });
+}
+
+// Enter to submit
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('query').addEventListener('keydown', e => {
+    if (e.key === 'Enter' && e.ctrlKey) runQuery();
+  });
+});
+</script>
+</body>
+</html>

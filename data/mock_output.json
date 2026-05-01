@@ -1,0 +1,20 @@
+[
+    {
+        "id": "query_001",
+        "retrieved_standards": [
+            "IS 269:2015",
+            "IS 455:2015",
+            "IS 1489:2015"
+        ],
+        "latency_seconds": 4.0531158447265625e-06
+    },
+    {
+        "id": "query_002",
+        "retrieved_standards": [
+            "IS 269:2015",
+            "IS 455:2015",
+            "IS 1489:2015"
+        ],
+        "latency_seconds": 4.291534423828125e-06
+    }
+]

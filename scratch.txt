@@ -1,0 +1,392 @@
+Disclosure to Promote the Right To Information
+Whereas the Parliament of India has set out to provide a practical regime of right to 
+information for citizens to secure access to information under the control of public authorities, 
+in order to promote transparency and accountability in the working of every public authority, 
+and whereas the attached publication of the Bureau of Indian Standards is of particular interest 
+to the public, particularly disadvantaged communities and those engaged in the pursuit of 
+education and knowledge, the attached public safety standard is made available to promote the 
+timely dissemination of this information in an accurate manner to the public. 
+इंटरनेट मानक
+“!ान $ एक न' भारत का +नम-ण”
+Satyanarayan Gangaram Pitroda
+“Invent a New India Using Knowledge”
+“प0रा1 को छोड न' 5 तरफ”
+Jawaharlal Nehru
+“Step Out From the Old to the New”
+“जान1 का अ+धकार, जी1 का अ+धकार”
+Mazdoor Kisan Shakti Sangathan
+“The Right to Information, The Right to Live”
+“!ान एक ऐसा खजाना > जो कभी च0राया नहB जा सकता ह ै”
+Bhartṛhari—Nītiśatakam
+“Knowledge is such a treasure which cannot be stolen”
+“Invent a New India Using Knowledge”
+ह
+ै
+”
+ह
+”
+ह
+SP 21 (2005): Summaries of Indian Standards for Building
+Materials [CED 13: Building Construction Practices
+including Painting, Varnishing and Allied Finishing]
+
+
+ 
+ 
+SP 21 : 2005 
+ 
+ 
+ 
+SUMMARIES OF INDIAN STANDARDS 
+FOR 
+BUILDING MATERIALS 
+(First Revision) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+BUREAU  OF  IND IAN  STANDARDS 
+MANAK BHAVAN, 9 BAHADUR SHAH ZAFAR MARG 
+NEW DELHI 110002 
+ 
+ ii
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+SP 21 : 2005 
+ 
+FIRST PUBLISHED  MARCH 1985 
+FIRST REVISION  NOVEMBER 2009 
+ 
+© BUREAU OF INDIAN STANDARDS 
+ 
+ 
+UDC 691:006.3/.8 
+ 
+ 
+ 
+ 
+PRICE RS. 9270.00 
+ 
+PRINTED IN INDIA AT 
+GOVERNMENT OF INDIA PRESS,  
+AND PUBLISHED BY 
+BUREAU OF INDIAN STANDARDS, NEW DELHI 110002 
+ 
+ iii
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+COMPOSITION OF THE PANEL FOR REVISION OF SP 21 
+ 
+       Representing      Members 
+In Personal capacity (D-6, Sector-55, Noida-201301) S HRI A. K. SARKAR (Convener) 
+Building Materials and Technology Promotion S HRI V. K. SETHI 
+Council, New Delhi 
+Central Building Research Institute, Roorkee S HRI B. S. GUPTA 
+Central Public Works Department, New Delhi C HIEF ENGINEER (CDO) 
+SUPERINTENDING ENGINEER (CDO) (Alternate) 
+BIS Directorate General  S HRI J. C. ARORA 
+ Director & Head (Civil Engg) 
+ [Representing Director General ( Ex-officio)] 
+ 
+Member Secretary 
+SHRI D. BHADRA 
+Scientist ‘B’ (Assistant Director), Civil Engg, BIS 
+ 
+ iv
+ 
+ v
+Building Construction Practices including Painting, Varnishing and Allied Finishes, CED 13 
+ 
+ 
+ 
+ 
+FOREWORD 
+ 
+Users of various Civil Engineering Codes felt the need for explanatory handbooks and other 
+compilations based on Indian Standards. The need was further emphasized in view of the publication 
+of the National Building Code of India in 1970 and its implementation.  The Expert Group set up in 
+1972 by Department of Science and Technology, Government of India carried out in depth studies in 
+various of Civil Engineering and Construction Practices.  During the preparation of the Fifth Five 
+Year Plan in 1975, the Group was assigned the task  of producing a Science and Technology Plan for 
+research, development and extension work in the sectors of housing and construction technology.  
+One of the items of this plan was the formulation of design handbooks, explanatory handbooks and 
+design aids based on the National Building Code and various Indian Standards and other activities in 
+the promotion of the National Building Code.  The Expert Group gave high priority to this item and 
+on the recommendation of the Department of Sc ience and Technology, th e Planning Commission 
+approved the following two projects which were assigned to the Bureau of Indian Standards 
+(erstwhile Indian Standards Institution): 
+ 
+a) Development programme on code implementation for building and civil engineering 
+ construction, and 
+ 
+b) Typification for industrial buildings 
+ 
+A Special Committee for Implementation of Scien ce and Technology Projects (SCIP) consisting of 
+experts connected with different aspects was set up in 1974 to advise the BIS Directorate General in 
+identifying the Handbooks and for guiding the devel opment of the work.  Under the first project, the 
+Committee had identified several subjects for preparing explanatory handbooks/compilations covering 
+appropriate Indian Standards/Codes/Specifications.  One of the compilations suggested was the 
+Handbook on Summaries of Indian Standards for Bu ilding Materials, SP 21, first published in 1983 
+for the standards referred in Part 5 of National Building Code of India. 
+ 
+Ensuring the quality and effectiveness of building materials used in the construction and storage are as 
+important as the other phases of building activity like planning, designing and constructing the 
+building itself.  Therefore, the Handbook gives a brief summary of the contents of Indian Standards 
+on building materials to indicate  such aspects as quality requirements, dimensions, range of 
+properties, limitations on use, etc.  This, however,  does not cover the standards relating to paints and 
+other specifications not of direct concern to bu ildings.  This Handbook assists the professional 
+Engineer/Architect, etc to choose the material for the purpose of their design and estimation.  The 
+general format of the summaries is, scope; range of sizes; important requirements regarding physical, 
+mechanical and other properties; reference to appropriate methods of testing and other related material 
+specifications. 
+ 
+It may be noted that the Handbook does not form part of any Indian Standard on the subject and does 
+not have the status of an Indian Standard.  Wherever , if there is any dispute about the interpretation or 
+opinion expressed in this Handbook, the provisions of the latest version of the Standards only shall 
+apply; the provisions of this Handbook should be considered as only supplementary and informative. 
+ 
+As many of the Indian Standards referred in  the Handbook have been revised and many new 
+Standards have been formulated since its first publication, it was decided to revise this Handbook.  
+This revised version, while basically retaining the structure of 1983 version, explicitly provides for: 
+ 
+ 
+ vi
+a) The summaries of all the latest available Indi an Standards on Building Materials including 
+those formulated after the first publication of Handbook (this takes into account all the 
+standards published till 31 December 2004) 
+ 
+b) More user friendly version by suitable rearrangements of standards within the chapter. 
+ 
+The Handbook is based on the draft prepared by Shri K. Raghavendran, Former Deputy Director 
+General, Bureau of Indian Standards.  The Draft Handbook scrutinized within BIS, was circulated for 
+review to Shri A.K. Sarkar, Former Chairman-cum-Managing Director, National Building 
+Construction Company, Building Ma terials and Technology Promotio n Council, New Delhi, Central 
+Building Research Institute, Roorkee and Central Public Works Department, New Delhi and views 
+expressed by them were taken into consideration while finalizing the Handbook. 
+ 
+ 
+ vii
+CONTENTS 
+Page 
+SECTION 1...................CEMENT AND CONCRETE ………………………………………. 1-81 
+SECTION 2...................BUILDING LIMES ……………………………………………….… 1-15 
+SECTION 3...................STONES …………………………………………………………..… 1-12 
+SECTION 4...................WOOD PRODUCTS FOR BUILDING …………………………….. 1-22 
+SECTION 5...................GYPSUM BUILDING MATERIALS ……………………………… 1-11 
+SECTION 6...................TIMBER ………………………………………………………….… 1-25 
+SECTION 7...................BITUMEN AND TAR PRODUCTS ……………………………..… 1-16 
+SECTION 8...................FLOOR, WALL, ROOF COVERINGS AND FINISHES …………. 1-51 
+SECTION 9...................WATER PROOFING AND DAMP PROOFING MATERIALS ….. 1-14 
+SECTION 10.................SANITARY APPLIANCES AND WATER FITTINGS ….……….. 1-235 
+SECTION 11.................BUILDER’S HARDWARE ………………………………………… 1-48 
+SECTION 12.................WOOD PRODUCTS ……………………………………………..… 1-59 
+SECTION 13.................DOORS, WINDOWS AND SHUTTERS ………………………..… 1-35 
+SECTION 14.................CONCRETE REINFORCEMENT ……………………….………… 1-19 
+SECTION 15.................STRUCTURAL STEELS …………………………………...........… 1-27 
+SECTION 16.................LIGHT METAL AND THEIR ALLOYS ……………………….…. 1-16 
+SECTION 17.................STRUCTURAL SHAPES ………………………………………..… 1-25 
+SECTION 18.................WELDING ELECTRODES AND WIRES ………………………… 1-21 
+SECTION 19.................THREADED FASTENERS AND RIVETS ……………..……….… 1-51 
+SECTION 20.................WIRE ROPES AND WIRE PRODUCTS ………………………….. 1-7 
+SECTION 21.................GLASS ……………………………………………………………… 1-8 
+SECTION 22.................FILLERS, STOPPERS AND PUTTIES ………………………….… 1-6 
+SECTION 23.................THERMAL INSULATION MATERIALS ………………………… 1-26 
+SECTION 24.................PLASTICS ………………………………………………………..… 1-21 
+SECTION 25.................CONDUCTORS AND CABLES …………………………..………. 1-11 
+SECTION 26.................WIRING ACCESSORIES ………………………………………..… 1-34 
+SECTION 27.................GENERAL ………………………………………………………..… 1-4  
+ 
+ 
+ 
+ 
+1.1
+SP  21 : 2005
+SECTION 1
+CEMENT AND CONCRETE
+ 
+1.2
+SP  21 : 2005
+CONTENTS
+Title Page
+AGGREGATES
+IS 383 : 1970 Coarse and fine aggregates from natural sources for concrete  (second revision) 1.5
+IS 2116 : 1980 Sand for masonry mortars (first revision) 1.7
+IS 9142 : 1979 Artificial lightweight aggregates for concrete masonry units 1.8
+CEMENT
+IS 269 : 1989 33 grade ordinary Portland cement (fourth revision) 1.10
+IS 455 : 1989 Portland slag cement (fourth revision) 1.11
+IS 1489 : Portland pozzolana cement
+(Part 1) : 1991 Fly ash based (third revision) 1.12
+(Part 2) : 1991 Calcined clay based (third revision) 1.13
+IS 3466 : 1988 Masonry cement (second revision) 1.14
+IS 6452 : 1989 High alumina cement for structural use 1.15
+IS 6909 : 1990 Super sulphated cement 1.16
+IS 8041 : 1990 Rapid hardening Portland cement (second revision) 1.17
+IS 8042 : 1989 White Portland cement (second revision) 1.18
+IS 8043 : 1991 Hydrophobic Portland cement (second revision) 1.19
+IS 8112 : 1989 43 grade ordinary Portland cement (first revision) 1.20
+IS 12269 : 1987 53 grade ordinary Portland cement 1.21
+IS 12330 : 1988 Sulphate resisting Portland cement 1.22
+CEMENT MATRIX  PRODUCTS
+IS 2185 Concrete masonry units:
+(Part 1) : 1979 Hollow and solid concrete blocks (second revision) 1.23
+(Part 2) : 1983 Hollow and solid lightweight concrete blocks (first revision) 1.25
+(Part 3) : 1984 Autocalved cellular aerated concrete blocks (first revision) 1.27
+IS 4996 : 1984 Reinforced concrete fence posts (first revision) 1.28
+IS 5751 : 1984 Precast concrete coping blocks (first revision) 1.29
+IS 5758 : 1984 Precast concrete kerbs (first revision) 1.30
+IS 5820 : 1970 Precast concrete cable cover 1.32
+IS 6072 : 1971 Auto claved reinforced cellular concrete wall slabs 1.33
+IS 6073 : 1971 Auto claved reinforced cellular concrete floor and roof slabs 1.34
+IS 6523 : 1983 Precast reinforced concrete door and window frames (first revision) 1.35
+ 
+1.3
+SP  21 : 2005
+Title Page
+IS 9893 : 1981 Precast concrete blocks for lintels and sills 1.36
+IS 10388 : 1982 Corrugated coir wood wool cement roofing sheets 1.37
+IS 12440 : 1988 Precast concrete stone masonry blocks 1.38
+IS 12592 : 2002 Precast concrete manhole covers and frames (first revision) 1.39
+IS 13356 : 1992 Precast ferrocement water tank (250 to 10,000 litres capacity) 1.40
+IS 13990 : 1994 Precast reinforced concrete planks and joists for flooring and roofing 1.42
+IS 14143 : 1994 Prefabricated bricks panel and partially precast joist for flooring and roofing 1.44
+IS 14201 : 1994 Precast reinforced concrete channel unit for construction on floors and roofs. 1.46
+IS 14241 : 1995 Precast L-panel units for roofing 1.48
+ASBESTOS CEMENT  PRODUCTS
+IS 459 : 1992 Corrugated and semi corrugated asbestos cement sheets. 1.50
+IS 1592 : 2003 Asbestos cement pressure pipes and joints ( fourth revision) 1.51
+IS      1626 Asbestos cement building pipes and pipe fittings, gutters and gutter fittings and roofing
+fittings :
+(Part  1) : 1994 Pipe and pipe fittings (second revision) 1.55
+(Part  2) : 1994 Gutter and gutter fittings (second revision) 1.57
+(Part  3) : 1994 Roofing accessories (second revision) 1.58
+IS 2096 : 1992 Asbestos cement flat sheets 1.59
+IS 2098 : 1997 Asbestos cement building boards 1.60
+IS 6908 : 1991 Asbestos cement pipes and fittings for sewerage and drainage (first revision) 1.61
+IS 8870 : 1978 Asbestos cement cable conduits and troughs 1.63
+IS 9627 : 1980 Asbestos cement pressure pipes (light duty) 1.64
+IS 13000 : 1990 Silica asbestos cement flat sheets 1.66
+IS 13008 : 1990 Shallow corrugated asbestos cement sheets 1.67
+CONCRETE  PIPES
+IS 458 : 2003 Precast concrete pipes (with and without reinforcement) (fourth revision) 1.68
+IS 784 - 2001 Prestressed concrete pipes (including fittings) (second revision) 1.69
+IS 1916 : 1989 Steel cylinder pipe with concrete lining and  coating (first revision) 1.71
+IS 4350 : 1967 Concrete porous pipes for under drainage 1.72
+IS 7319 : 1974 Perforated concrete pipes 1.74
+IS 7322 : 1985 Specials for steel cylinder reinforced concrete  pipes (first revision) 1.76
+ 
+1.4
+SP  21 : 2005
+                                                                                                 Title                                                                                    Page
+TREATMENT OF CONCRETE  JOINTS
+IS 1834 : 1984 Hot applied sealing compounds for joints in concrete (first revision) 1.77
+IS 1838 Preformed fillers for expansion joints in concrete pavement and structures
+(non extruding and resilient type)
+(Part 1):1983 Bitumen impregnated fibre (first revision) 1.78
+(Part 2):1984 CNSL Aldehyde resin and coconut pith 1.79
+IS 11433 One part gun-grade polysulphide-based joint sealant: 1.80
+(Part 1):1985 General requirements
+IS 12118 Two part polysulphide-based sealant 1.81
+(Part 1):1987 General requirements
+Note  —  IS 2645:2003  Integral cement water proofing compounds is covered under  “water proofing” and
+damp-proofing materials ( see section 9)
+ 
